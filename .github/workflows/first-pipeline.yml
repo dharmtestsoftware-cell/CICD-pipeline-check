@@ -17,7 +17,8 @@ jobs:
           ls -la
 
       - name: Run automated test check
-        run: echo "Step 2: All tests passed!"
+        run: |
+          echo "Step 2: All tests passed!"
 
   # Job 2: Simulate Continuous Deployment (waiting for Job 1, then shipping)
   deploy-app:
@@ -25,4 +26,5 @@ jobs:
     needs: build-and-test
     steps:
       - name: Ship application
-        run: echo "Step 3: Deploying verified app to production!"
+        run:  |
+          echo "Step 3: Deploying verified app to production!"
